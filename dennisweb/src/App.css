@@ -4135,6 +4135,14 @@ body {
   --modern-line: #d7d8d4;
   --modern-accent: #145cff;
   --modern-dark: #080b10;
+  /* One type scale for the page: label 13px, small 15px, body 17px, lede 19px. */
+  --text-label: 0.8125rem;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lede: 1.1875rem;
+  --text-card-title: 1.375rem;
+  --text-section: clamp(2.1rem, 3.7vw, 3rem);
+  --text-hero: clamp(2.9rem, 5.8vw, 5rem);
   min-height: 100vh;
   background: var(--modern-bg);
   color: var(--modern-ink);
@@ -4155,7 +4163,7 @@ body {
 .modern-site a { color: inherit; }
 
 .modern-shell {
-  width: min(1060px, calc(100% - 48px));
+  width: min(1140px, calc(100% - 48px));
   margin: 0 auto;
 }
 
@@ -4222,14 +4230,14 @@ body {
 
 .modern-brand-copy strong {
   color: var(--modern-ink);
-  font-size: 0.78rem;
+  font-size: var(--text-small);
   font-weight: 800;
   letter-spacing: -0.015em;
 }
 
 .modern-brand-copy small {
   color: var(--modern-muted);
-  font-size: 0.61rem;
+  font-size: var(--text-label);
   letter-spacing: 0.01em;
 }
 
@@ -4242,7 +4250,7 @@ body {
 
 .modern-primary-nav a {
   color: var(--modern-muted);
-  font-size: 0.72rem;
+  font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;
   transition: color 0.18s ease;
@@ -4261,7 +4269,7 @@ body {
   background: var(--modern-surface);
   color: var(--modern-ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--text-small);
 }
 
 .modern-home { background: var(--modern-bg); }
@@ -4288,9 +4296,9 @@ body {
 .modern-card-label {
   margin: 0;
   color: var(--modern-accent);
-  font-size: 0.66rem;
+  font-size: var(--text-label);
   font-weight: 800;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.08em;
   line-height: 1.35;
   text-transform: uppercase;
 }
@@ -4299,17 +4307,17 @@ body {
   max-width: 650px;
   margin: 18px 0 22px;
   color: var(--modern-ink);
-  font-size: clamp(3.5rem, 6.4vw, 6.1rem);
+  font-size: var(--text-hero);
   font-weight: 750;
-  letter-spacing: -0.062em;
-  line-height: 0.92;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
 }
 
 .modern-hero-lede {
   max-width: 690px;
   margin: 0;
   color: var(--modern-muted);
-  font-size: 1.12rem;
+  font-size: var(--text-lede);
   line-height: 1.62;
 }
 
@@ -4334,7 +4342,7 @@ body {
   border-radius: 999px;
   background: var(--modern-surface);
   color: var(--modern-muted);
-  font-size: 0.62rem;
+  font-size: var(--text-label);
   font-weight: 650;
 }
 
@@ -4349,11 +4357,11 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 39px;
-  padding: 0 15px;
+  min-height: 44px;
+  padding: 0 18px;
   border: 1px solid var(--modern-line);
   border-radius: 8px;
-  font-size: 0.72rem;
+  font-size: var(--text-small);
   font-weight: 750;
   text-decoration: none;
   transition: transform 0.18s ease, background-color 0.18s ease;
@@ -4368,6 +4376,19 @@ body {
   color: #ffffff !important;
 }
 
+:root[data-theme='dark'] .modern-button-primary {
+  border-color: var(--modern-ink);
+  background: var(--modern-ink);
+  color: #111317 !important;
+}
+
+.modern-site a:focus-visible,
+.modern-site button:focus-visible,
+.modern-site [tabindex='0']:focus-visible {
+  outline: 2px solid var(--modern-accent);
+  outline-offset: 3px;
+}
+
 .modern-button-secondary {
   background: var(--modern-surface);
   color: var(--modern-ink) !important;
@@ -4379,7 +4400,7 @@ body {
   gap: 18px;
   margin-top: 28px;
   color: var(--modern-muted);
-  font-size: 0.7rem;
+  font-size: var(--text-small);
 }
 
 .modern-hero-meta a { text-decoration: none; }
@@ -4411,21 +4432,21 @@ body {
 .modern-hero-portrait-copy p {
   margin: 0;
   color: var(--modern-ink);
-  font-size: 0.94rem;
+  font-size: var(--text-body);
   font-weight: 800;
   line-height: 1.2;
 }
 
 .modern-hero-portrait-copy strong {
   color: var(--modern-accent);
-  font-size: 0.66rem;
-  letter-spacing: 0.09em;
+  font-size: var(--text-label);
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
 .modern-hero-portrait-copy span {
   color: var(--modern-muted);
-  font-size: 0.72rem;
+  font-size: var(--text-label);
   line-height: 1.5;
 }
 
@@ -4476,18 +4497,17 @@ body {
 .modern-about-callout h2 {
   margin: 10px 0 0;
   color: var(--modern-ink);
-  font-size: clamp(2.35rem, 4.5vw, 4.2rem);
+  font-size: var(--text-section);
   font-weight: 760;
-  letter-spacing: -0.052em;
-  line-height: 0.96;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
 }
 
-.modern-section-heading > p,
-.modern-split-heading > p,
-.modern-publication-heading > p {
+.modern-section-heading > p:not(.modern-eyebrow),
+.modern-split-heading > p {
   margin: 0;
   color: var(--modern-muted);
-  font-size: 0.88rem;
+  font-size: var(--text-body);
   line-height: 1.62;
 }
 
@@ -4514,7 +4534,7 @@ body {
 
 .modern-card-number {
   color: var(--modern-accent);
-  font-size: 0.62rem;
+  font-size: var(--text-label);
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -4528,15 +4548,15 @@ body {
 }
 
 .modern-pillar-card h3 {
-  margin: 48px 0 12px;
-  font-size: 1.35rem;
-  line-height: 1.05;
+  margin: 28px 0 12px;
+  font-size: var(--text-card-title);
+  line-height: 1.15;
 }
 
 .modern-pillar-card > p {
   margin: 0;
   color: var(--modern-muted);
-  font-size: 0.76rem;
+  font-size: var(--text-small);
   line-height: 1.58;
 }
 
@@ -4547,10 +4567,14 @@ body {
 .modern-software-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 16px;
 }
 
-.modern-software-card { padding: 20px; }
+.modern-software-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
 
 .modern-software-card-top {
   display: flex;
@@ -4559,10 +4583,12 @@ body {
   align-items: flex-start;
 }
 
+.modern-software-card .modern-card-label { min-height: 2.7em; }
+
 .modern-software-card h3 {
   margin: 7px 0 0;
-  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
-  line-height: 1;
+  font-size: var(--text-card-title);
+  line-height: 1.15;
 }
 
 .modern-status-dot {
@@ -4570,15 +4596,15 @@ body {
   border-radius: 999px;
   background: #e5f7eb;
   color: #15803d;
-  font-size: 0.54rem;
+  font-size: var(--text-label);
   font-weight: 800;
 }
 
 .modern-software-summary {
-  min-height: 116px;
+  min-height: 9.3em;
   margin: 16px 0 14px;
   color: var(--modern-muted);
-  font-size: 0.72rem;
+  font-size: var(--text-small);
   line-height: 1.55;
 }
 
@@ -4591,10 +4617,11 @@ body {
 
 .modern-feature-list li {
   position: relative;
-  padding: 9px 0 9px 16px;
+  padding: 10px 0 10px 26px;
+  line-height: 1.45;
   border-bottom: 1px solid var(--modern-line);
   color: var(--modern-muted);
-  font-size: 0.66rem;
+  font-size: var(--text-small);
 }
 
 .modern-feature-list li::before {
@@ -4609,12 +4636,13 @@ body {
   justify-content: space-between;
   gap: 12px;
   align-items: center;
-  margin-top: 16px;
+  margin-top: auto;
+  padding-top: 18px;
 }
 
 .modern-text-link {
   color: var(--modern-accent) !important;
-  font-size: 0.7rem;
+  font-size: var(--text-small);
   font-weight: 750;
   text-decoration: none;
 }
@@ -4643,12 +4671,6 @@ body {
   height: 18px;
 }
 
-.modern-link-pair {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .modern-action-row {
   display: flex;
   flex-wrap: wrap;
@@ -4670,14 +4692,14 @@ body {
 
 .modern-ecosystem-copy h3 {
   margin: 8px 0 16px;
-  font-size: clamp(1.95rem, 3.2vw, 2.7rem);
-  line-height: 0.98;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  line-height: 1.08;
 }
 
 .modern-ecosystem-copy > p:not(.modern-card-label) {
   margin: 0 0 18px;
   color: var(--modern-muted);
-  font-size: 0.82rem;
+  font-size: var(--text-small);
   line-height: 1.6;
 }
 
@@ -4705,11 +4727,13 @@ body {
 .modern-publication-layout {
   display: grid;
   grid-template-columns: 0.62fr 1.38fr;
-  gap: 72px;
+  gap: 56px;
   align-items: start;
 }
 
 .modern-publication-heading { margin: 0; }
+.modern-publication-heading h2 + p,
+.modern-contribution-heading h2 + p { margin-top: 18px; }
 .modern-publication-heading .modern-button { margin-top: 18px; }
 
 .modern-publication-list {
@@ -4738,7 +4762,7 @@ body {
 
 .modern-publication-item {
   display: grid;
-  grid-template-columns: 48px 1fr 22px;
+  grid-template-columns: 44px 1fr 24px;
   gap: 14px;
   align-items: start;
   padding: 18px 0;
@@ -4747,38 +4771,38 @@ body {
 
 .modern-pub-year {
   color: var(--modern-muted);
-  font-size: 0.62rem;
+  font-size: var(--text-label);
   font-weight: 700;
 }
 
 .modern-publication-item h3 {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: var(--text-body);
   line-height: 1.28;
 }
 
 .modern-publication-item p {
   margin: 6px 0 0;
   color: var(--modern-muted);
-  font-size: 0.72rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
 .modern-publication-item .modern-publication-source {
   margin-top: 3px;
-  font-size: 0.65rem;
+  font-size: var(--text-label);
 }
 
 .modern-publication-item > a {
   color: var(--modern-accent);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: var(--text-body);
 }
 
 .modern-contribution-layout {
   display: grid;
   grid-template-columns: 1.38fr 0.62fr;
-  gap: 72px;
+  gap: 56px;
   align-items: start;
 }
 
@@ -4825,21 +4849,21 @@ body {
   gap: 7px;
   margin: 0 0 4px;
   color: var(--modern-accent);
-  font-size: 0.58rem;
+  font-size: var(--text-label);
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .modern-contribution-item h3 {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: var(--text-body);
   line-height: 1.28;
 }
 
 .modern-contribution-summary {
   margin: 6px 0 0;
   color: var(--modern-muted);
-  font-size: 0.72rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
@@ -4859,7 +4883,7 @@ body {
 
 .modern-contribution-links a {
   color: var(--modern-accent);
-  font-size: 0.66rem;
+  font-size: var(--text-small);
   font-weight: 700;
   text-decoration: none;
 }
@@ -4872,7 +4896,7 @@ body {
   border-radius: 999px;
   padding: 2px 6px;
   color: var(--modern-muted);
-  font-size: 0.56rem;
+  font-size: var(--text-label);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
@@ -4904,85 +4928,94 @@ body {
 
 .modern-about-callout {
   display: grid;
-  grid-template-columns: 0.9fr 1.32fr 0.52fr;
-  gap: 54px;
-  align-items: center;
+  grid-template-columns: 0.78fr 1.22fr;
+  grid-template-areas:
+    'heading reading'
+    'stack reading';
+  grid-template-rows: auto 1fr;
+  gap: 34px 64px;
+  align-items: start;
+}
+
+.modern-about-heading { grid-area: heading; }
+
+.modern-about-stack {
+  grid-area: stack;
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.modern-about-stack dt {
+  color: #7aa8ff;
+  font-size: var(--text-label);
+  font-weight: 700;
+}
+
+.modern-about-stack dd {
+  margin: 3px 0 0;
+  color: #f5f7fa;
+  font-size: var(--text-small);
+  line-height: 1.5;
 }
 
 .modern-about-reading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 30px;
-  gap: 12px;
-  align-items: start;
+  grid-area: reading;
   min-width: 0;
 }
 
 .modern-about-narrative {
   display: grid;
-  gap: 14px;
-  max-height: 360px;
+  gap: 18px;
+  max-height: 456px;
   overflow-y: auto;
-  padding-right: 10px;
-  scrollbar-gutter: stable;
+  padding-right: 14px;
   scrollbar-width: thin;
   scrollbar-color: #7aa8ff #171a20;
-  overscroll-behavior: contain;
+}
+
+.modern-about-narrative.has-more {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
 }
 
 .modern-about-narrative p {
   margin: 0;
-  color: #c4c9d0;
-  font-size: 0.88rem;
-  line-height: 1.7;
+  color: #d5d9df;
+  font-size: var(--text-body);
+  line-height: 1.65;
 }
 
 .modern-about-scroll-controls {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .modern-about-scroll-controls button {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid #343b46;
-  border-radius: 6px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #4a5361;
+  border-radius: 8px;
   background: #171a20;
   color: #f5f7fa;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: var(--text-body);
 }
 
-.modern-about-scroll-controls button:hover,
-.modern-about-scroll-controls button:focus-visible {
+.modern-about-scroll-controls button:hover:not(:disabled) {
   border-color: #7aa8ff;
   color: #7aa8ff;
 }
 
-.modern-about-person {
-  display: grid;
-  gap: 12px;
-  justify-items: start;
+.modern-about-scroll-controls button:disabled {
+  cursor: default;
+  opacity: 0.4;
 }
-
-.modern-about-person img {
-  width: 132px;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 18%;
-  border-radius: 10px;
-  border: 1px solid #2a3038;
-  filter: grayscale(100%);
-}
-
-.modern-about-person strong,
-.modern-about-person span { display: block; }
-.modern-about-person strong { color: #ffffff; font-size: 0.8rem; }
-.modern-about-person span { margin-top: 3px; color: #aeb5bf; font-size: 0.64rem; }
 
 .modern-site-footer {
-  padding: 34px 0;
+  padding: 40px 0 88px;
   background: var(--modern-bg);
 }
 
@@ -4995,14 +5028,14 @@ body {
 
 .modern-footer-grid strong {
   color: var(--modern-ink);
-  font-size: 0.72rem;
+  font-size: var(--text-small);
 }
 
 .modern-footer-grid p,
 .modern-footer-links a,
 .modern-footer-meta span {
   color: var(--modern-muted);
-  font-size: 0.63rem;
+  font-size: var(--text-label);
   line-height: 1.65;
 }
 
@@ -5011,7 +5044,7 @@ body {
 .modern-footer-meta { display: grid; gap: 3px; }
 .modern-footer-label {
   color: var(--modern-ink);
-  font-size: 0.6rem;
+  font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -5072,13 +5105,16 @@ body {
 
 @media (max-width: 860px) {
   .modern-primary-nav { gap: 14px; }
-  .modern-primary-nav a { font-size: 0.66rem; }
   .modern-hero-grid,
   .modern-split-heading,
   .modern-ecosystem-card,
   .modern-publication-layout,
-  .modern-contribution-layout,
-  .modern-about-callout { grid-template-columns: 1fr; }
+  .modern-contribution-layout { grid-template-columns: minmax(0, 1fr); }
+  .modern-about-callout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'heading' 'reading' 'stack';
+    grid-template-rows: none;
+  }
   .modern-contribution-heading { grid-row: 1; }
   .modern-publication-layout,
   .modern-contribution-layout { gap: 28px; }
@@ -5087,31 +5123,31 @@ body {
   .modern-pillar-grid,
   .modern-software-grid { grid-template-columns: 1fr; }
   .modern-pillar-card { min-height: 240px; }
-  .modern-software-summary { min-height: 0; }
+  .modern-software-summary,
+  .modern-software-card .modern-card-label { min-height: 0; }
   .modern-footer-grid { grid-template-columns: 1fr 1fr; }
   .modern-footer-meta { text-align: left; }
   .modern-footer-visits { justify-content: flex-start; }
 }
 
 @media (max-width: 640px) {
-  .modern-shell { width: min(100% - 28px, 1060px); }
+  .modern-shell { width: min(100% - 32px, 1140px); }
   .modern-nav-wrap {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     min-height: auto;
     gap: 8px;
-    padding: 10px 0 8px;
+    padding: 10px 0 0;
   }
   .modern-brand { justify-self: start; }
   .modern-brand-copy strong { white-space: nowrap; }
   .modern-brand-copy small { display: none; }
   .modern-primary-nav {
     display: flex;
-    gap: 8px;
+    gap: 20px;
     width: 100%;
     overflow-x: auto;
-    padding-top: 6px;
     border-top: 1px solid var(--modern-line);
     scrollbar-width: none;
   }
@@ -5119,8 +5155,7 @@ body {
   .modern-primary-nav a {
     display: inline-flex;
     align-items: center;
-    min-height: 28px;
-    font-size: 0.62rem;
+    min-height: 44px;
   }
   .modern-theme-toggle {
     position: absolute;
@@ -5129,26 +5164,16 @@ body {
     width: 32px;
     height: 32px;
   }
-  .modern-home section[id] { scroll-margin-top: 110px; }
+  .modern-home section[id] { scroll-margin-top: 104px; }
   .modern-section { padding: 58px 0; }
   .modern-hero { padding: 36px 0 58px; }
-  .modern-eyebrow { font-size: 0.61rem; letter-spacing: 0.1em; }
-  .modern-hero h1 { font-size: clamp(2.78rem, 12.3vw, 3.5rem); }
-  .modern-hero-lede { font-size: 0.98rem; }
-  .modern-section-heading h2,
-  .modern-about-callout h2 { font-size: clamp(2.35rem, 10.8vw, 3.2rem); }
-  .modern-about-callout { gap: 24px; }
-  .modern-about-narrative p { font-size: 0.95rem; }
-  .modern-about-person { display: flex; align-items: center; }
-  .modern-about-person img { width: 84px; }
+  .modern-eyebrow { letter-spacing: 0.08em; }
+  .modern-hero h1 { font-size: clamp(2.6rem, 11.4vw, 3.5rem); }
+  .modern-about-callout { gap: 28px; }
   .modern-hero-portrait { max-width: 280px; }
   .modern-software-footer { align-items: flex-start; flex-direction: column; }
   .modern-publication-item { grid-template-columns: 42px 1fr 18px; gap: 9px; }
   .modern-publication-list { max-height: 430px; }
-  .modern-publication-item p,
-  .modern-contribution-summary { font-size: 0.75rem; }
-  .modern-publication-item .modern-publication-source,
-  .modern-contribution-links a { font-size: 0.69rem; }
   .modern-contribution-item { grid-template-columns: 42px 1fr; gap: 9px; }
   .modern-contribution-list { max-height: 430px; }
   .modern-footer-grid { grid-template-columns: 1fr; gap: 18px; }
@@ -5160,5 +5185,4 @@ body {
     justify-self: start;
     width: min(100%, 280px);
   }
-  .modern-about-person img { width: 118px; }
 }

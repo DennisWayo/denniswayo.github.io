@@ -103,19 +103,6 @@ const footerContacts = [
     square: true,
     external: true,
   },
-  {
-    label: 'X',
-    href: 'https://x.com/DennisWayogh',
-    icon: 'https://cdn.simpleicons.org/x/FFFFFF',
-    square: true,
-    external: true,
-  },
-  {
-    label: 'Medium',
-    href: 'https://medium.com/@iwayoden',
-    icon: '/icon-md.svg',
-    external: true,
-  },
 ]
 
 const publications = [
@@ -1431,7 +1418,7 @@ function Layout({ children }) {
           <div className="modern-shell modern-footer-grid">
             <div className="modern-footer-identity">
               <strong>Dennis Wayo, PhD</strong>
-              <p>Quantum Systems Architect & Scientific Software Engineer</p>
+              <p>Quantum software engineer</p>
             </div>
             <div className="modern-footer-links">
               <span className="modern-footer-label">Connect</span>
@@ -1662,6 +1649,41 @@ function LinkedInEmbedCard({ className, title }) {
 
 function AboutPage() {
   const aboutNarrativeRef = useRef(null)
+  const [aboutScroll, setAboutScroll] = useState({ overflows: false, atStart: true, atEnd: false })
+  const softwareStack = [
+    { label: 'Languages', items: ['Python', 'Rust', 'C++', 'Swift'] },
+    { label: 'Quantum frameworks', items: ['PennyLane', 'Qiskit', 'Cirq', 'Qibo'] },
+    { label: 'Machine learning', items: ['PyTorch', 'TensorFlow', 'JAX'] },
+  ]
+
+  function updateAboutScroll() {
+    const element = aboutNarrativeRef.current
+
+    if (!element) {
+      return
+    }
+
+    const remaining = element.scrollHeight - element.clientHeight
+    const next = {
+      overflows: remaining > 4,
+      atStart: element.scrollTop <= 4,
+      atEnd: element.scrollTop >= remaining - 4,
+    }
+    setAboutScroll((previous) =>
+      Object.keys(next).every((key) => previous[key] === next[key]) ? previous : next,
+    )
+  }
+
+  function scrollAbout(direction) {
+    aboutNarrativeRef.current?.scrollBy({ top: direction * 260, behavior: 'smooth' })
+  }
+
+  useEffect(() => {
+    const observer = new ResizeObserver(updateAboutScroll)
+    observer.observe(aboutNarrativeRef.current)
+    return () => observer.disconnect()
+  }, [])
+
   const selectedWork = [
     {
       year: '2027',
@@ -1823,7 +1845,7 @@ function AboutPage() {
         <section className="modern-section modern-hero">
           <div className="modern-shell modern-hero-grid">
             <div className="modern-hero-copy">
-              <p className="modern-eyebrow">Quantum systems architect · scientific software engineer</p>
+              <p className="modern-eyebrow">Quantum software engineer</p>
               <h1>Building computational systems for quantum architectures.</h1>
               <p className="modern-hero-lede">
                 I design and build research software for fault-tolerant quantum computing,
@@ -1858,7 +1880,7 @@ function AboutPage() {
               <img src="/dennis-portrait-bw.jpg" alt="Dennis Wayo, PhD" />
               <div className="modern-hero-portrait-copy">
                 <p>Dennis Wayo, PhD</p>
-                <strong>Quantum Systems Architect</strong>
+                <strong>Quantum software engineer</strong>
                 <div className="modern-portrait-socials" aria-label="Profile links">
                   <a href="https://scholar.google.com/citations?hl=en&user=YCXIi1wAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noreferrer" aria-label="Google Scholar">
                     <img src="https://cdn.simpleicons.org/googlescholar/0a63ff" alt="" aria-hidden="true" />
@@ -1872,6 +1894,37 @@ function AboutPage() {
                 </div>
               </div>
             </aside>
+          </div>
+        </section>
+
+        <section className="modern-section modern-section-dark" id="story">
+          <div className="modern-shell modern-about-callout">
+            <div className="modern-about-heading"><p className="modern-eyebrow">About</p><h2>An engineering path into quantum systems.</h2></div>
+            <div className="modern-about-reading">
+              <div
+                className={`modern-about-narrative ${aboutScroll.overflows && !aboutScroll.atEnd ? 'has-more' : ''}`}
+                ref={aboutNarrativeRef}
+                role="region"
+                aria-label="About Dennis Wayo"
+                tabIndex={0}
+                onScroll={updateAboutScroll}
+              >
+                <p>I am a computational scientist who builds and tests research software. My main work is in quantum error correction and photonic quantum computing, and I use the same modelling and machine learning methods in hydrogen and subsurface energy research. I hold a PhD in Chemical Engineering from Universiti Malaysia Pahang Al-Sultan Abdullah (2026). I am an external doctoral candidate in Computer Science at TU Bergakademie Freiberg. I am also a master&apos;s student in Computer Science at Georgia Tech, and in Quantum Computing and Quantum Technologies at Democritus University of Thrace.</p>
+                <p>I work in Python, Rust, C++ and Swift. My projects cover decoder benchmarking, continuous-variable and hybrid quantum architectures, and architecture-level performance analysis. My interests are quantum architecture, compiler-aware simulation and scalable scientific software for quantum error correction.</p>
+                <p>I founded Gottesman Software, an open research software initiative with scientific mentorship from Prof. Sven Groppe. I lead the development of LiDMaS+, which compares error correction decoders on the same data, SchroSIM, which simulates photonic quantum circuits, and Photon-QDrivers, which connects photonic workloads to hardware. I have also contributed code to Qiskit, PennyLane and Qibolab, and I mentor in IBM&apos;s Qiskit Advocate Mentorship Program. Prof. Groppe and I are the authors of the Quantum Machine Learning Codebook, forthcoming with Springer in 2027.</p>
+              </div>
+              {aboutScroll.overflows && (
+                <div className="modern-about-scroll-controls">
+                  <button type="button" aria-label="Scroll About text up" title="Scroll up" disabled={aboutScroll.atStart} onClick={() => scrollAbout(-1)}>↑</button>
+                  <button type="button" aria-label="Scroll About text down" title="Scroll down" disabled={aboutScroll.atEnd} onClick={() => scrollAbout(1)}>↓</button>
+                </div>
+              )}
+            </div>
+            <dl className="modern-about-stack">
+              {softwareStack.map((group) => (
+                <div key={group.label}><dt>{group.label}</dt><dd>{group.items.join(', ')}</dd></div>
+              ))}
+            </dl>
           </div>
         </section>
 
@@ -1926,7 +1979,7 @@ function AboutPage() {
                 </ul>
                 <div className="modern-software-footer">
                   <div className="modern-stack"><span>C++</span><span>Rust</span><span>Python</span></div>
-                  <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software" target="_blank" rel="noreferrer" aria-label="Open LiDMaS GitHub">
+                  <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software/lidmas_cpp" target="_blank" rel="noreferrer" aria-label="Open LiDMaS GitHub">
                     <img src="https://cdn.simpleicons.org/github/0a63ff" alt="" aria-hidden="true" />
                   </a>
                 </div>
@@ -1945,12 +1998,9 @@ function AboutPage() {
                 </ul>
                 <div className="modern-software-footer">
                   <div className="modern-stack"><span>Swift</span><span>Rust</span><span>Python</span></div>
-                  <span className="modern-link-pair">
-                    <NavLink className="modern-text-link" to="/software">Project page →</NavLink>
-                    <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software" target="_blank" rel="noreferrer" aria-label="Open SchroSIM GitHub">
-                      <img src="https://cdn.simpleicons.org/github/0a63ff" alt="" aria-hidden="true" />
-                    </a>
-                  </span>
+                  <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software/SchroSIM" target="_blank" rel="noreferrer" aria-label="Open SchroSIM GitHub">
+                    <img src="https://cdn.simpleicons.org/github/0a63ff" alt="" aria-hidden="true" />
+                  </a>
                 </div>
               </article>
 
@@ -1977,8 +2027,8 @@ function AboutPage() {
             <article className="modern-ecosystem-card">
               <div className="modern-ecosystem-copy">
                 <p className="modern-card-label">Gottesman Software</p>
-                <h3>University research group for quantum software.</h3>
-                <p>Gottesman Software is my university research-software initiative for open-source quantum systems, developed in an academic environment with scientific mentorship from Prof. Dr. habil. Sven Groppe. It connects SchroSIM, LiDMaS+, and Photon-QDrivers around hardware-aware quantum evaluation and reproducible experiment pipelines.</p>
+                <h3>Open research software for quantum computing.</h3>
+                <p>Gottesman Software is my open research software initiative for quantum systems, developed with scientific mentorship from Prof. Sven Groppe. It connects SchroSIM, LiDMaS+, and Photon-QDrivers around hardware-aware quantum evaluation and reproducible experiment pipelines.</p>
                 <div className="modern-action-row">
                   <a className="modern-button modern-button-primary" href="https://gottesman-software.github.io/" target="_blank" rel="noreferrer">Visit Gottesman Software</a>
                   <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software" target="_blank" rel="noreferrer" aria-label="Open Gottesman Software GitHub">
@@ -2053,27 +2103,6 @@ function AboutPage() {
               <p className="modern-eyebrow">Open source</p>
               <h2>Contributions to quantum software stacks.</h2>
               <p>Selected work across simulators, calibration tools, quantum programming frameworks, error-mitigation examples, and hackathons. Entries link to the public pull request or project.</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="modern-section modern-section-dark" id="story">
-          <div className="modern-shell modern-about-callout">
-            <div><p className="modern-eyebrow">About</p><h2>An engineering path into quantum systems.</h2></div>
-            <div className="modern-about-reading">
-              <div className="modern-about-narrative" ref={aboutNarrativeRef} role="region" aria-label="About Dennis Wayo" tabIndex={0}>
-                <p>Dr. Dennis Wayo is a computational scientist and quantum software engineer focused on fault-tolerant quantum architectures and continuous-variable photonic systems. He holds a PhD in Chemical Engineering and is pursuing computer science research at TU Bergakademie Freiberg and Georgia Tech. His work connects quantum error-correction theory with reproducible software, from hardware-facing interfaces to decoder benchmarking and architecture-level simulation.</p>
-                <p>As founder and principal investigator of Gottesman Software, he develops open research tools that make assumptions, experiments, and performance claims inspectable. LiDMaS+ supports replay-driven logical-decoder comparisons, syndrome diagnostics, and threshold-style studies. SchroSIM separates photonic circuit design, compilation, numerical execution, and hardware mapping for Gaussian and selected non-Gaussian workflows. Photon-QDrivers explores a common control and driver interface for photonic workloads across emulators, native runtimes, FPGA paths, and hardware adapters. Together, these projects trace a path from circuit and hardware models to repeatable computational evidence.</p>
-                <p>Wayo is also co-author, with Sven Groppe, of the forthcoming Quantum Machine Learning Codebook, a practical guide to hybrid models in PennyLane, Cirq, and Qiskit. Across his research and open-source contributions, he emphasizes clear software contracts, deterministic experiments, and honest performance measurement. His goal is to help quantum hardware and software teams turn promising architectures into systems that can be tested, compared, and improved.</p>
-              </div>
-              <div className="modern-about-scroll-controls">
-                <button type="button" aria-label="Scroll About text up" title="Scroll About text up" onClick={() => aboutNarrativeRef.current?.scrollBy({ top: -220, behavior: 'smooth' })}>↑</button>
-                <button type="button" aria-label="Scroll About text down" title="Scroll About text down" onClick={() => aboutNarrativeRef.current?.scrollBy({ top: 220, behavior: 'smooth' })}>↓</button>
-              </div>
-            </div>
-            <div className="modern-about-person">
-              <img src="/dennis-portrait-bw.jpg" alt="Dennis Wayo, PhD" />
-              <div><strong>Dennis Wayo, PhD</strong><span>Quantum Systems Architect</span></div>
             </div>
           </div>
         </section>
