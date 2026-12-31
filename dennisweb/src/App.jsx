@@ -1848,7 +1848,7 @@ function AboutPage() {
               <p className="modern-eyebrow">Quantum software engineer</p>
               <h1>Building computational systems for quantum architectures.</h1>
               <p className="modern-hero-lede">
-                I design and build research software for fault-tolerant quantum computing,
+                Research software for fault-tolerant quantum computing,
                 spanning photonic and continuous-variable simulation, decoder benchmarking,
                 and hardware-facing control.
               </p>
@@ -1909,9 +1909,9 @@ function AboutPage() {
                 tabIndex={0}
                 onScroll={updateAboutScroll}
               >
-                <p>I am a computational scientist who builds and tests research software. My main work is in quantum error correction and photonic quantum computing, and I use the same modelling and machine learning methods in hydrogen and subsurface energy research. I hold a PhD in Chemical Engineering from Universiti Malaysia Pahang Al-Sultan Abdullah (2026). I am an external doctoral candidate in Computer Science at TU Bergakademie Freiberg. I am also a master&apos;s student in Computer Science at Georgia Tech, and in Quantum Computing and Quantum Technologies at Democritus University of Thrace.</p>
-                <p>I work in Python, Rust, C++ and Swift. My projects cover decoder benchmarking, continuous-variable and hybrid quantum architectures, and architecture-level performance analysis. My interests are quantum architecture, compiler-aware simulation and scalable scientific software for quantum error correction.</p>
-                <p>I founded Gottesman Software, an open research software initiative with scientific mentorship from Prof. Sven Groppe. I lead the development of LiDMaS+, which compares error correction decoders on the same data, SchroSIM, which simulates photonic quantum circuits, and Photon-QDrivers, which connects photonic workloads to hardware. I have also contributed code to Qiskit, PennyLane and Qibolab, and I mentor in IBM&apos;s Qiskit Advocate Mentorship Program. Prof. Groppe and I are the authors of the Quantum Machine Learning Codebook, forthcoming with Springer in 2027.</p>
+                <p>Dr Dennis Wayo is a computational scientist who builds and tests research software. His main work is in quantum error correction and photonic quantum computing, and he uses the same modelling and machine learning methods in hydrogen and subsurface energy research. He holds a PhD in Chemical Engineering from Universiti Malaysia Pahang Al-Sultan Abdullah (2026) and is an external doctoral candidate in Computer Science at TU Bergakademie Freiberg. He is also a master&apos;s student in Computer Science at Georgia Tech, and in Quantum Computing and Quantum Technologies at Democritus University of Thrace.</p>
+                <p>He works in Python, Rust, C++ and Swift. His projects cover decoder benchmarking, continuous-variable and hybrid quantum architectures, and architecture-level performance analysis. His interests are quantum architecture, compiler-aware simulation and scalable scientific software for quantum error correction.</p>
+                <p>He founded Gottesman Software, an open research software initiative with scientific mentorship from Prof. Sven Groppe. There he leads the development of LiDMaS+, which compares error correction decoders on the same data, SchroSIM, which simulates photonic quantum circuits, and Photon-QDrivers, which connects photonic workloads to hardware. He has also contributed code to Qiskit, PennyLane and Qibolab, and he mentors in IBM&apos;s Qiskit Advocate Mentorship Program. He and Prof. Groppe are the authors of the Quantum Machine Learning Codebook, forthcoming with Springer in 2027.</p>
               </div>
               {aboutScroll.overflows && (
                 <div className="modern-about-scroll-controls">
@@ -2050,7 +2050,7 @@ function AboutPage() {
               <div className="modern-ecosystem-copy">
                 <p className="modern-card-label">Gottesman Software</p>
                 <h3>Open research software for quantum computing.</h3>
-                <p>Gottesman Software is my open research software initiative for quantum systems, developed with scientific mentorship from Prof. Sven Groppe. It connects SchroSIM, LiDMaS+, and Photon-QDrivers around hardware-aware quantum evaluation and reproducible experiment pipelines.</p>
+                <p>Gottesman Software is an open research software initiative for quantum systems, founded by Dennis Wayo with scientific mentorship from Prof. Sven Groppe. It connects SchroSIM, LiDMaS+, and Photon-QDrivers around hardware-aware quantum evaluation and reproducible experiment pipelines.</p>
                 <div className="modern-action-row">
                   <a className="modern-button modern-button-primary" href="https://gottesman-software.github.io/" target="_blank" rel="noreferrer">Visit Gottesman Software</a>
                   <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software" target="_blank" rel="noreferrer" aria-label="Open Gottesman Software GitHub">
