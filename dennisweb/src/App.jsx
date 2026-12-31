@@ -2007,7 +2007,7 @@ function AboutPage() {
                   <p className="modern-card-label">Result</p>
                   <p>The browser version matches the native engine to 1e-12. Seven example circuits, from teleportation to Gaussian boson sampling, cite the papers they come from.</p>
                   <div className="modern-software-links">
-                    <a className="modern-text-link" href="https://doi.org/10.36227/techrxiv.175008354.44543221" target="_blank" rel="noreferrer">Read the preprint</a>
+                    <a className="modern-text-link" href="https://doi.org/10.36227/techrxiv.175008354.44543221" target="_blank" rel="noreferrer">Preprint</a>
                     <a className="modern-text-link" href="https://gottesman-software.github.io/studio/schrosim/" target="_blank" rel="noreferrer">Open in the browser</a>
                   </div>
                 </div>
