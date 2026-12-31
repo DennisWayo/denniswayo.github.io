@@ -103,19 +103,6 @@ const footerContacts = [
     square: true,
     external: true,
   },
-  {
-    label: 'X',
-    href: 'https://x.com/DennisWayogh',
-    icon: 'https://cdn.simpleicons.org/x/FFFFFF',
-    square: true,
-    external: true,
-  },
-  {
-    label: 'Medium',
-    href: 'https://medium.com/@iwayoden',
-    icon: '/icon-md.svg',
-    external: true,
-  },
 ]
 
 const publications = [
@@ -1431,7 +1418,7 @@ function Layout({ children }) {
           <div className="modern-shell modern-footer-grid">
             <div className="modern-footer-identity">
               <strong>Dennis Wayo, PhD</strong>
-              <p>Quantum Systems Architect & Scientific Software Engineer</p>
+              <p>Quantum software engineer</p>
             </div>
             <div className="modern-footer-links">
               <span className="modern-footer-label">Connect</span>
@@ -1662,6 +1649,41 @@ function LinkedInEmbedCard({ className, title }) {
 
 function AboutPage() {
   const aboutNarrativeRef = useRef(null)
+  const [aboutScroll, setAboutScroll] = useState({ overflows: false, atStart: true, atEnd: false })
+  const softwareStack = [
+    { label: 'Languages', items: ['Python', 'Rust', 'C++', 'Swift'] },
+    { label: 'Quantum frameworks', items: ['PennyLane', 'Qiskit', 'Cirq', 'Qibo'] },
+    { label: 'Machine learning', items: ['PyTorch', 'TensorFlow', 'JAX'] },
+  ]
+
+  function updateAboutScroll() {
+    const element = aboutNarrativeRef.current
+
+    if (!element) {
+      return
+    }
+
+    const remaining = element.scrollHeight - element.clientHeight
+    const next = {
+      overflows: remaining > 4,
+      atStart: element.scrollTop <= 4,
+      atEnd: element.scrollTop >= remaining - 4,
+    }
+    setAboutScroll((previous) =>
+      Object.keys(next).every((key) => previous[key] === next[key]) ? previous : next,
+    )
+  }
+
+  function scrollAbout(direction) {
+    aboutNarrativeRef.current?.scrollBy({ top: direction * 260, behavior: 'smooth' })
+  }
+
+  useEffect(() => {
+    const observer = new ResizeObserver(updateAboutScroll)
+    observer.observe(aboutNarrativeRef.current)
+    return () => observer.disconnect()
+  }, [])
+
   const selectedWork = [
     {
       year: '2027',
@@ -1679,7 +1701,7 @@ function AboutPage() {
     },
     {
       year: '2026',
-      title: 'Decoder comparability across quantum software stacks: repeated-round surface and digitized-GKP syndrome replay',
+      title: 'Comparing quantum error-correction decoders across software stacks: a replay protocol for surface-code and digitized GKP syndrome streams',
       authors: 'Dennis Delali Kwesi Wayo, Chinonso Onah, Rodrigo Alves Dias, Leonardo Goliatt, Zaher Mundher Yaseen, Sven Groppe',
       source: 'arXiv:2607.19446',
       url: 'https://arxiv.org/abs/2607.19446',
@@ -1823,7 +1845,7 @@ function AboutPage() {
         <section className="modern-section modern-hero">
           <div className="modern-shell modern-hero-grid">
             <div className="modern-hero-copy">
-              <p className="modern-eyebrow">Quantum systems architect · scientific software engineer</p>
+              <p className="modern-eyebrow">Quantum software engineer</p>
               <h1>Building computational systems for quantum architectures.</h1>
               <p className="modern-hero-lede">
                 I design and build research software for fault-tolerant quantum computing,
@@ -1858,7 +1880,7 @@ function AboutPage() {
               <img src="/dennis-portrait-bw.jpg" alt="Dennis Wayo, PhD" />
               <div className="modern-hero-portrait-copy">
                 <p>Dennis Wayo, PhD</p>
-                <strong>Quantum Systems Architect</strong>
+                <strong>Quantum software engineer</strong>
                 <div className="modern-portrait-socials" aria-label="Profile links">
                   <a href="https://scholar.google.com/citations?hl=en&user=YCXIi1wAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noreferrer" aria-label="Google Scholar">
                     <img src="https://cdn.simpleicons.org/googlescholar/0a63ff" alt="" aria-hidden="true" />
@@ -1872,6 +1894,37 @@ function AboutPage() {
                 </div>
               </div>
             </aside>
+          </div>
+        </section>
+
+        <section className="modern-section modern-section-dark" id="story">
+          <div className="modern-shell modern-about-callout">
+            <div className="modern-about-heading"><p className="modern-eyebrow">About</p><h2>An engineering path into quantum systems.</h2></div>
+            <div className="modern-about-reading">
+              <div
+                className={`modern-about-narrative ${aboutScroll.overflows && !aboutScroll.atEnd ? 'has-more' : ''}`}
+                ref={aboutNarrativeRef}
+                role="region"
+                aria-label="About Dennis Wayo"
+                tabIndex={0}
+                onScroll={updateAboutScroll}
+              >
+                <p>I am a computational scientist who builds and tests research software. My main work is in quantum error correction and photonic quantum computing, and I use the same modelling and machine learning methods in hydrogen and subsurface energy research. I hold a PhD in Chemical Engineering from Universiti Malaysia Pahang Al-Sultan Abdullah (2026). I am an external doctoral candidate in Computer Science at TU Bergakademie Freiberg. I am also a master&apos;s student in Computer Science at Georgia Tech, and in Quantum Computing and Quantum Technologies at Democritus University of Thrace.</p>
+                <p>I work in Python, Rust, C++ and Swift. My projects cover decoder benchmarking, continuous-variable and hybrid quantum architectures, and architecture-level performance analysis. My interests are quantum architecture, compiler-aware simulation and scalable scientific software for quantum error correction.</p>
+                <p>I founded Gottesman Software, an open research software initiative with scientific mentorship from Prof. Sven Groppe. I lead the development of LiDMaS+, which compares error correction decoders on the same data, SchroSIM, which simulates photonic quantum circuits, and Photon-QDrivers, which connects photonic workloads to hardware. I have also contributed code to Qiskit, PennyLane and Qibolab, and I mentor in IBM&apos;s Qiskit Advocate Mentorship Program. Prof. Groppe and I are the authors of the Quantum Machine Learning Codebook, forthcoming with Springer in 2027.</p>
+              </div>
+              {aboutScroll.overflows && (
+                <div className="modern-about-scroll-controls">
+                  <button type="button" aria-label="Scroll About text up" title="Scroll up" disabled={aboutScroll.atStart} onClick={() => scrollAbout(-1)}>↑</button>
+                  <button type="button" aria-label="Scroll About text down" title="Scroll down" disabled={aboutScroll.atEnd} onClick={() => scrollAbout(1)}>↓</button>
+                </div>
+              )}
+            </div>
+            <dl className="modern-about-stack">
+              {softwareStack.map((group) => (
+                <div key={group.label}><dt>{group.label}</dt><dd>{group.items.join(', ')}</dd></div>
+              ))}
+            </dl>
           </div>
         </section>
 
@@ -1918,15 +1971,22 @@ function AboutPage() {
                   <div><p className="modern-card-label">Flagship system · QEC</p><h3>LiDMaS+</h3></div>
                   <span className="modern-status-dot">Active</span>
                 </div>
-                <p className="modern-software-summary">A high-performance decoder and hardware-validation platform for deterministic replay, decoder comparability, syndrome diagnostics, and threshold-style studies.</p>
+                <p className="modern-software-summary">Compares quantum error correction decoders on identical syndrome data, so a difference in the result comes from the decoder and not from the software that produced the data.</p>
                 <ul className="modern-feature-list">
-                  <li>Unified decoder request / response contracts</li>
-                  <li>Replay-first workflows and regeneration checks</li>
-                  <li>Residual, consistency and stability diagnostics</li>
+                  <li>One request and response format for every decoder</li>
+                  <li>Replay of simulated and hardware syndrome data</li>
+                  <li>Checks that each correction fits its syndrome</li>
                 </ul>
+                <div className="modern-software-result">
+                  <p className="modern-card-label">Result</p>
+                  <p>On a distance-5 surface code, minimum-weight perfect matching lowered the logical error rate from 0.114 to 0.0035. Syndrome data from Qiskit, Cirq and PennyLane was bit-identical.</p>
+                  <div className="modern-software-links">
+                    <a className="modern-text-link" href="https://arxiv.org/abs/2607.19446" target="_blank" rel="noreferrer">Read the paper</a>
+                  </div>
+                </div>
                 <div className="modern-software-footer">
                   <div className="modern-stack"><span>C++</span><span>Rust</span><span>Python</span></div>
-                  <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software" target="_blank" rel="noreferrer" aria-label="Open LiDMaS GitHub">
+                  <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software/lidmas_cpp" target="_blank" rel="noreferrer" aria-label="Open LiDMaS GitHub">
                     <img src="https://cdn.simpleicons.org/github/0a63ff" alt="" aria-hidden="true" />
                   </a>
                 </div>
@@ -1937,20 +1997,25 @@ function AboutPage() {
                   <div><p className="modern-card-label">Flagship system · Photonics</p><h3>SchroSIM</h3></div>
                   <span className="modern-status-dot">Active</span>
                 </div>
-                <p className="modern-software-summary">A hardware-agnostic photonic quantum simulation stack that separates circuit authoring, compilation, numerical execution, noise modeling, and hardware mapping.</p>
+                <p className="modern-software-summary">Takes a photonic quantum circuit from design to simulation to chip layout in one tool, on the desktop or in the browser.</p>
                 <ul className="modern-feature-list">
-                  <li>Gaussian and selected non-Gaussian workflows</li>
-                  <li>Loss, dephasing and detector-aware simulation</li>
-                  <li>Photonic/CV and GKP-oriented studies</li>
+                  <li>Gaussian and selected non-Gaussian circuits</li>
+                  <li>Loss, fabrication noise and detector models</li>
+                  <li>GDS layout with foundry rule pre-checks</li>
                 </ul>
+                <div className="modern-software-result">
+                  <p className="modern-card-label">Result</p>
+                  <p>The browser version matches the native engine to 1e-12. Seven example circuits, from teleportation to Gaussian boson sampling, cite the papers they come from.</p>
+                  <div className="modern-software-links">
+                    <a className="modern-text-link" href="https://doi.org/10.36227/techrxiv.175008354.44543221" target="_blank" rel="noreferrer">Preprint</a>
+                    <a className="modern-text-link" href="https://gottesman-software.github.io/studio/schrosim/" target="_blank" rel="noreferrer">Open in the browser</a>
+                  </div>
+                </div>
                 <div className="modern-software-footer">
                   <div className="modern-stack"><span>Swift</span><span>Rust</span><span>Python</span></div>
-                  <span className="modern-link-pair">
-                    <NavLink className="modern-text-link" to="/software">Project page →</NavLink>
-                    <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software" target="_blank" rel="noreferrer" aria-label="Open SchroSIM GitHub">
-                      <img src="https://cdn.simpleicons.org/github/0a63ff" alt="" aria-hidden="true" />
-                    </a>
-                  </span>
+                  <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software/SchroSIM" target="_blank" rel="noreferrer" aria-label="Open SchroSIM GitHub">
+                    <img src="https://cdn.simpleicons.org/github/0a63ff" alt="" aria-hidden="true" />
+                  </a>
                 </div>
               </article>
 
@@ -1959,14 +2024,21 @@ function AboutPage() {
                   <div><p className="modern-card-label">Driver layer · Hardware</p><h3>Photon-QDrivers</h3></div>
                   <span className="modern-status-dot">Active</span>
                 </div>
-                <p className="modern-software-summary">A hardware-facing driver architecture for photonic workloads, control-system boundaries, experiment replay, and lab-aware quantum software integration.</p>
+                <p className="modern-software-summary">One Python interface for running photonic quantum workloads on simulators, FPGA control hardware and vendor systems.</p>
                 <ul className="modern-feature-list">
-                  <li>Device-facing control and status interfaces</li>
-                  <li>Photonic workload execution boundaries</li>
-                  <li>Replayable hardware/software experiment traces</li>
+                  <li>The same driver calls for every backend</li>
+                  <li>C++ runtime and SystemVerilog control firmware</li>
+                  <li>Experiment traces that can be replayed</li>
                 </ul>
+                <div className="modern-software-result">
+                  <p className="modern-card-label">Coverage</p>
+                  <p>Adapters for seven simulators, among them Perceval, Piquasso and Strawberry Fields, and for hardware from Quandela and ORCA Computing.</p>
+                  <div className="modern-software-links">
+                    <a className="modern-text-link" href="https://github.com/Gottesman-Software/photon-qdrivers/blob/main/docs/adapters.md" target="_blank" rel="noreferrer">See every adapter</a>
+                  </div>
+                </div>
                 <div className="modern-software-footer">
-                  <div className="modern-stack"><span>Python</span><span>Rust</span><span>Control</span></div>
+                  <div className="modern-stack"><span>Python</span><span>C++</span><span>SystemVerilog</span></div>
                   <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software/photon-qdrivers" target="_blank" rel="noreferrer" aria-label="Open Photon-QDrivers GitHub">
                     <img src="https://cdn.simpleicons.org/github/0a63ff" alt="" aria-hidden="true" />
                   </a>
@@ -1977,8 +2049,8 @@ function AboutPage() {
             <article className="modern-ecosystem-card">
               <div className="modern-ecosystem-copy">
                 <p className="modern-card-label">Gottesman Software</p>
-                <h3>University research group for quantum software.</h3>
-                <p>Gottesman Software is my university research-software initiative for open-source quantum systems, developed in an academic environment with scientific mentorship from Prof. Dr. habil. Sven Groppe. It connects SchroSIM, LiDMaS+, and Photon-QDrivers around hardware-aware quantum evaluation and reproducible experiment pipelines.</p>
+                <h3>Open research software for quantum computing.</h3>
+                <p>Gottesman Software is my open research software initiative for quantum systems, developed with scientific mentorship from Prof. Sven Groppe. It connects SchroSIM, LiDMaS+, and Photon-QDrivers around hardware-aware quantum evaluation and reproducible experiment pipelines.</p>
                 <div className="modern-action-row">
                   <a className="modern-button modern-button-primary" href="https://gottesman-software.github.io/" target="_blank" rel="noreferrer">Visit Gottesman Software</a>
                   <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software" target="_blank" rel="noreferrer" aria-label="Open Gottesman Software GitHub">
@@ -2053,27 +2125,6 @@ function AboutPage() {
               <p className="modern-eyebrow">Open source</p>
               <h2>Contributions to quantum software stacks.</h2>
               <p>Selected work across simulators, calibration tools, quantum programming frameworks, error-mitigation examples, and hackathons. Entries link to the public pull request or project.</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="modern-section modern-section-dark" id="story">
-          <div className="modern-shell modern-about-callout">
-            <div><p className="modern-eyebrow">About</p><h2>An engineering path into quantum systems.</h2></div>
-            <div className="modern-about-reading">
-              <div className="modern-about-narrative" ref={aboutNarrativeRef} role="region" aria-label="About Dennis Wayo" tabIndex={0}>
-                <p>Dr. Dennis Wayo is a computational scientist and quantum software engineer focused on fault-tolerant quantum architectures and continuous-variable photonic systems. He holds a PhD in Chemical Engineering and is pursuing computer science research at TU Bergakademie Freiberg and Georgia Tech. His work connects quantum error-correction theory with reproducible software, from hardware-facing interfaces to decoder benchmarking and architecture-level simulation.</p>
-                <p>As founder and principal investigator of Gottesman Software, he develops open research tools that make assumptions, experiments, and performance claims inspectable. LiDMaS+ supports replay-driven logical-decoder comparisons, syndrome diagnostics, and threshold-style studies. SchroSIM separates photonic circuit design, compilation, numerical execution, and hardware mapping for Gaussian and selected non-Gaussian workflows. Photon-QDrivers explores a common control and driver interface for photonic workloads across emulators, native runtimes, FPGA paths, and hardware adapters. Together, these projects trace a path from circuit and hardware models to repeatable computational evidence.</p>
-                <p>Wayo is also co-author, with Sven Groppe, of the forthcoming Quantum Machine Learning Codebook, a practical guide to hybrid models in PennyLane, Cirq, and Qiskit. Across his research and open-source contributions, he emphasizes clear software contracts, deterministic experiments, and honest performance measurement. His goal is to help quantum hardware and software teams turn promising architectures into systems that can be tested, compared, and improved.</p>
-              </div>
-              <div className="modern-about-scroll-controls">
-                <button type="button" aria-label="Scroll About text up" title="Scroll About text up" onClick={() => aboutNarrativeRef.current?.scrollBy({ top: -220, behavior: 'smooth' })}>↑</button>
-                <button type="button" aria-label="Scroll About text down" title="Scroll About text down" onClick={() => aboutNarrativeRef.current?.scrollBy({ top: 220, behavior: 'smooth' })}>↓</button>
-              </div>
-            </div>
-            <div className="modern-about-person">
-              <img src="/dennis-portrait-bw.jpg" alt="Dennis Wayo, PhD" />
-              <div><strong>Dennis Wayo, PhD</strong><span>Quantum Systems Architect</span></div>
             </div>
           </div>
         </section>
