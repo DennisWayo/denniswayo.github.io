@@ -1701,7 +1701,7 @@ function AboutPage() {
     },
     {
       year: '2026',
-      title: 'Decoder comparability across quantum software stacks: repeated-round surface and digitized-GKP syndrome replay',
+      title: 'Comparing quantum error-correction decoders across software stacks: a replay protocol for surface-code and digitized GKP syndrome streams',
       authors: 'Dennis Delali Kwesi Wayo, Chinonso Onah, Rodrigo Alves Dias, Leonardo Goliatt, Zaher Mundher Yaseen, Sven Groppe',
       source: 'arXiv:2607.19446',
       url: 'https://arxiv.org/abs/2607.19446',
@@ -1971,12 +1971,19 @@ function AboutPage() {
                   <div><p className="modern-card-label">Flagship system · QEC</p><h3>LiDMaS+</h3></div>
                   <span className="modern-status-dot">Active</span>
                 </div>
-                <p className="modern-software-summary">A high-performance decoder and hardware-validation platform for deterministic replay, decoder comparability, syndrome diagnostics, and threshold-style studies.</p>
+                <p className="modern-software-summary">Compares quantum error correction decoders on identical syndrome data, so a difference in the result comes from the decoder and not from the software that produced the data.</p>
                 <ul className="modern-feature-list">
-                  <li>Unified decoder request / response contracts</li>
-                  <li>Replay-first workflows and regeneration checks</li>
-                  <li>Residual, consistency and stability diagnostics</li>
+                  <li>One request and response format for every decoder</li>
+                  <li>Replay of simulated and hardware syndrome data</li>
+                  <li>Checks that each correction fits its syndrome</li>
                 </ul>
+                <div className="modern-software-result">
+                  <p className="modern-card-label">Result</p>
+                  <p>On a distance-5 surface code, minimum-weight perfect matching lowered the logical error rate from 0.114 to 0.0035. Syndrome data from Qiskit, Cirq and PennyLane was bit-identical.</p>
+                  <div className="modern-software-links">
+                    <a className="modern-text-link" href="https://arxiv.org/abs/2607.19446" target="_blank" rel="noreferrer">Read the paper</a>
+                  </div>
+                </div>
                 <div className="modern-software-footer">
                   <div className="modern-stack"><span>C++</span><span>Rust</span><span>Python</span></div>
                   <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software/lidmas_cpp" target="_blank" rel="noreferrer" aria-label="Open LiDMaS GitHub">
@@ -1990,12 +1997,20 @@ function AboutPage() {
                   <div><p className="modern-card-label">Flagship system · Photonics</p><h3>SchroSIM</h3></div>
                   <span className="modern-status-dot">Active</span>
                 </div>
-                <p className="modern-software-summary">A hardware-agnostic photonic quantum simulation stack that separates circuit authoring, compilation, numerical execution, noise modeling, and hardware mapping.</p>
+                <p className="modern-software-summary">Takes a photonic quantum circuit from design to simulation to chip layout in one tool, on the desktop or in the browser.</p>
                 <ul className="modern-feature-list">
-                  <li>Gaussian and selected non-Gaussian workflows</li>
-                  <li>Loss, dephasing and detector-aware simulation</li>
-                  <li>Photonic/CV and GKP-oriented studies</li>
+                  <li>Gaussian and selected non-Gaussian circuits</li>
+                  <li>Loss, fabrication noise and detector models</li>
+                  <li>GDS layout with foundry rule pre-checks</li>
                 </ul>
+                <div className="modern-software-result">
+                  <p className="modern-card-label">Result</p>
+                  <p>The browser version matches the native engine to 1e-12. Seven example circuits, from teleportation to Gaussian boson sampling, cite the papers they come from.</p>
+                  <div className="modern-software-links">
+                    <a className="modern-text-link" href="https://doi.org/10.36227/techrxiv.175008354.44543221" target="_blank" rel="noreferrer">Read the preprint</a>
+                    <a className="modern-text-link" href="https://gottesman-software.github.io/studio/schrosim/" target="_blank" rel="noreferrer">Open in the browser</a>
+                  </div>
+                </div>
                 <div className="modern-software-footer">
                   <div className="modern-stack"><span>Swift</span><span>Rust</span><span>Python</span></div>
                   <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software/SchroSIM" target="_blank" rel="noreferrer" aria-label="Open SchroSIM GitHub">
@@ -2009,14 +2024,21 @@ function AboutPage() {
                   <div><p className="modern-card-label">Driver layer · Hardware</p><h3>Photon-QDrivers</h3></div>
                   <span className="modern-status-dot">Active</span>
                 </div>
-                <p className="modern-software-summary">A hardware-facing driver architecture for photonic workloads, control-system boundaries, experiment replay, and lab-aware quantum software integration.</p>
+                <p className="modern-software-summary">One Python interface for running photonic quantum workloads on simulators, FPGA control hardware and vendor systems.</p>
                 <ul className="modern-feature-list">
-                  <li>Device-facing control and status interfaces</li>
-                  <li>Photonic workload execution boundaries</li>
-                  <li>Replayable hardware/software experiment traces</li>
+                  <li>The same driver calls for every backend</li>
+                  <li>C++ runtime and SystemVerilog control firmware</li>
+                  <li>Experiment traces that can be replayed</li>
                 </ul>
+                <div className="modern-software-result">
+                  <p className="modern-card-label">Coverage</p>
+                  <p>Adapters for seven simulators, among them Perceval, Piquasso and Strawberry Fields, and for hardware from Quandela and ORCA Computing.</p>
+                  <div className="modern-software-links">
+                    <a className="modern-text-link" href="https://github.com/Gottesman-Software/photon-qdrivers/blob/main/docs/adapters.md" target="_blank" rel="noreferrer">See every adapter</a>
+                  </div>
+                </div>
                 <div className="modern-software-footer">
-                  <div className="modern-stack"><span>Python</span><span>Rust</span><span>Control</span></div>
+                  <div className="modern-stack"><span>Python</span><span>C++</span><span>SystemVerilog</span></div>
                   <a className="modern-text-link modern-github-link modern-icon-link" href="https://github.com/Gottesman-Software/photon-qdrivers" target="_blank" rel="noreferrer" aria-label="Open Photon-QDrivers GitHub">
                     <img src="https://cdn.simpleicons.org/github/0a63ff" alt="" aria-hidden="true" />
                   </a>

@@ -4567,12 +4567,15 @@ body {
 .modern-software-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  column-gap: 16px;
 }
 
+/* the cards share their rows, so summary, features, result and links line up */
 .modern-software-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   padding: 24px;
 }
 
@@ -4601,7 +4604,6 @@ body {
 }
 
 .modern-software-summary {
-  min-height: 9.3em;
   margin: 16px 0 14px;
   color: var(--modern-muted);
   font-size: var(--text-small);
@@ -4629,6 +4631,37 @@ body {
   position: absolute;
   left: 0;
   color: var(--modern-accent);
+}
+
+.modern-software-result {
+  margin-top: 18px;
+  padding: 14px 16px 6px;
+  border-radius: 12px;
+  background: var(--modern-soft);
+}
+
+.modern-software-card .modern-software-result .modern-card-label {
+  min-height: 0;
+  margin: 0;
+}
+
+.modern-software-result > p:not(.modern-card-label) {
+  margin: 6px 0 0;
+  color: var(--modern-ink);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.modern-software-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+}
+
+.modern-software-links .modern-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .modern-software-footer {
@@ -5122,8 +5155,9 @@ body {
   .modern-hero-portrait { max-width: 360px; }
   .modern-pillar-grid,
   .modern-software-grid { grid-template-columns: 1fr; }
+  .modern-software-grid { row-gap: 16px; }
+  .modern-software-card { grid-row: auto; grid-template-rows: none; }
   .modern-pillar-card { min-height: 240px; }
-  .modern-software-summary,
   .modern-software-card .modern-card-label { min-height: 0; }
   .modern-footer-grid { grid-template-columns: 1fr 1fr; }
   .modern-footer-meta { text-align: left; }
